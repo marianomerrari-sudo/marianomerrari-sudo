@@ -75,6 +75,44 @@ h1{color:#e11d48;margin:0 0 5px 0;font-size:clamp(24px,6vw,32px)}
 @keyframes bloom{to{opacity:1;transform:scale(1)}}
 @keyframes showCenter{to{opacity:1}}
 @keyframes grow{to{transform:translateY(-900px) scale(1.3)}}
+
+/* EXIT BUTTON */
+.exit-btn{
+  background:#e11d48;color:white;border:none;padding:clamp(10px,2.5vw,12px) clamp(20px,4vw,24px);
+  border-radius:25px;font-size:clamp(14px,2vw,16px);cursor:pointer;margin-top:15px;transition:all 0.3s ease;font-weight:bold
+}
+.exit-btn:hover{background:#be123c;transform:scale(1.05);box-shadow:0 5px 15px rgba(225,29,72,0.4)}
+.exit-btn:active{transform:scale(0.95)}
+
+/* OUTRO CARD */
+#outro{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:white;width:90%;max-width:560px;padding:clamp(20px,5vw,40px);border-radius:20px;
+  text-align:center;box-shadow:0 25px 50px rgba(0,0,0,.25);display:none;z-index:3;max-height:90vh;overflow-y:auto
+}
+#outro h2{color:#e11d48;font-size:clamp(20px,4vw,28px);margin:0 0 15px 0}
+#outro p{color:#666;line-height:1.8;font-size:clamp(14px,2.5vw,16px);margin:15px 0}
+.outro-buttons{display:flex;gap:clamp(10px,2vw,15px);justify-content:center;flex-wrap:wrap;margin-top:20px}
+.back-btn{background:#9ca3af;color:white;border:none;padding:clamp(10px,2.5vw,12px) clamp(20px,4vw,24px);border-radius:25px;font-size:clamp(14px,2vw,16px);cursor:pointer;transition:all 0.3s ease;font-weight:bold}
+.back-btn:hover{background:#6b7280;transform:scale(1.05)}
+.goodbye-btn{background:#ec4899;color:white;border:none;padding:clamp(10px,2.5vw,12px) clamp(20px,4vw,24px);border-radius:25px;font-size:clamp(14px,2vw,16px);cursor:pointer;transition:all 0.3s ease;font-weight:bold}
+.goodbye-btn:hover{background:#db2777;transform:scale(1.05)}
+
+/* TEMPLATE SELECTOR */
+#template-select{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:white;width:90%;max-width:560px;padding:clamp(20px,5vw,40px);border-radius:20px;
+  text-align:center;box-shadow:0 25px 50px rgba(0,0,0,.25);display:none;z-index:4;max-height:90vh;overflow-y:auto
+}
+#template-select h2{color:#e11d48;font-size:clamp(20px,4vw,28px);margin:0 0 20px 0}
+.template-options{display:flex;flex-direction:column;gap:12px}
+.template-btn{
+  background:#f3f4f6;color:#333;border:2px solid #ddd;padding:15px;border-radius:12px;font-size:clamp(14px,2.5vw,16px);
+  cursor:pointer;transition:all 0.3s ease;text-align:left;font-weight:500
+}
+.template-btn:hover{background:#e5e7eb;border-color:#e11d48;transform:translateX(5px)}
+.template-btn.active{background:#e11d48;color:white;border-color:#e11d48}
+.template-btn small{display:block;font-size:0.85em;opacity:0.7;margin-top:5px}
 </style>
 </head>
 <body>
@@ -111,7 +149,43 @@ for(let i=0;i<roseCount;i++){
 <h1>Happy Valentine’s Day Love ❤️</h1>
 <div class="names">From Dodoy • 1 Year & 5 Months Together</div>
 <img src="image.jpg" class="photo">
-<div id="text" class="message"></div>
+<div id="text" class="message"></div><button class="exit-btn" onclick="exitLove()">Exit ❌</button>
+</div>
+
+<!-- OUTRO -->
+<div id="outro">
+<h2>Before You Go... 💕</h2>
+<p id="outroText">You are my greatest blessing and my favorite person in this world. Thank you for every smile, every hug, and every moment we share together. I cannot wait to spend forever with you. Happy Valentine's Day! 🌹</p>
+<div class="outro-buttons">
+<button class="back-btn" onclick="goBackToCard()">Back 💬</button>
+<button class="goodbye-btn" onclick="confirmExit()">Goodbye 👋</button>
+</div></div>
+
+<!-- TEMPLATE SELECTOR -->
+<div id="template-select">
+<h2>Choose Your Goodbye 💝</h2>
+<div class="template-options">
+<button class="template-btn active" onclick="selectTemplate(0)">
+🌹 Romantic
+<small>A heartfelt goodbye message</small>
+</button>
+<button class="template-btn" onclick="selectTemplate(1)">
+💝 Passionate
+<small>Deep and emotional farewell</small>
+</button>
+<button class="template-btn" onclick="selectTemplate(2)">
+✨ Sweet
+<small>Tender and gentle goodbye</small>
+</button>
+<button class="template-btn" onclick="selectTemplate(3)">
+🎭 Playful
+<small>Fun and light-hearted message</small>
+</button>
+</div>
+<div class="outro-buttons" style="margin-top:25px">
+<button class="back-btn" onclick="goBackToCard()">Back 💬</button>
+<button class="goodbye-btn" onclick="showOutro()">Continue 👉</button>
+</div>
 </div>
 
 <script>
@@ -124,9 +198,44 @@ Just like these flowers that slowly bloom, my love for you grows stronger every 
 Happy Valentine’s Day Love ❤️ I love you always — Dodoy.`;
 
 let i=0;
+let selectedTemplate=0;
+
+const templates=[
+ {
+  title:"Before You Go... 💕",
+  text:"You are my greatest blessing and my favorite person in this world. Thank you for every smile, every hug, and every moment we share together. I cannot wait to spend forever with you. Happy Valentine's Day! 🌹"
+ },
+ {
+  title:"My Dearest... ❤️",
+  text:"Your love has transformed my life in ways I never imagined possible. Every heartbeat is a reminder of how deeply I adore you. You are my soulmate, my home, and my forever. I love you endlessly. 💕"
+ },
+ {
+  title:"Sweet Love... 🌸",
+  text:"With you, I've found my greatest joy and my truest love. Thank you for being the reason I smile every single day. You make life beautiful just by being in it. All my love to you. 💖"
+ },
+ {
+  title:"Hey Love! 😘",
+  text:"You make me laugh, you make me happy, and you make every day an adventure! So grab a hug because this is from me to you. Thanks for being amazing! Can't wait to see you again! 🎉❤️"
+ }
+];
+
 function type(){
  if(i<msg.length){text.innerHTML+=msg[i];i++;setTimeout(type,35)}
  else launchHearts();
+}
+
+function selectTemplate(index){
+ selectedTemplate=index;
+ document.querySelectorAll('.template-btn').forEach((btn,i)=>{
+  btn.classList.toggle('active',i===index);
+ });
+}
+
+function showOutro(){
+ document.getElementById('template-select').style.display='none';
+ outro.style.display='block';
+ document.getElementById('outroText').innerText=templates[selectedTemplate].text;
+ document.querySelector('#outro h2').innerText=templates[selectedTemplate].title;
 }
 
 function startLove(){
@@ -134,6 +243,27 @@ function startLove(){
  card.style.display="block";
  music.play();
  type();
+}
+
+function exitLove(){
+ card.style.display="none";
+ document.getElementById('template-select').style.display='block';
+}
+
+function goBackToCard(){
+ outro.style.display="none";
+ document.getElementById('template-select').style.display='none';
+ card.style.display="block";
+}
+
+function confirmExit(){
+ outro.style.display="none";
+ document.getElementById('template-select').style.display='none';
+ intro.style.display="flex";
+ music.pause();
+ music.currentTime=0;
+ text.innerHTML="";
+ i=0;
 }
 
 function launchHearts(){
